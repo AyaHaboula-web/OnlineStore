@@ -1,0 +1,22 @@
+// ===================================
+// TECHSTORE - MIXINS
+// ===================================
+
+// Centrer un élément avec Flexbox
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// Ajouter une transition
+@mixin smooth-transition {
+    transition: all 0.3s ease;
+}
+
+// Responsive pour tablette et mobile
+@mixin mobile {
+    @media screen and (max-width: 768px) {
+        @content;
+    }
+}
