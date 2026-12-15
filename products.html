@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore - Produits</title>
+
+    <!-- Framework Bulma -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style-test.css">
+</head>
+
+<body class="products-page">
+
+    <!-- Navbar -->
+    <nav class="navbar is-dark products-navbar">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="home.html">
+                <strong>TechStore</strong>
+            </a>
+        </div>
+
+        <div class="navbar-menu is-active">
+            <div class="navbar-end">
+                <a class="navbar-item" href="home.html">Accueil</a>
+                <a class="navbar-item" href="products.html">Produits</a>
+                <a class="navbar-item" href="cart.html">Panier</a>
+                <a class="navbar-item" href="checkout.html">Commande</a>
+                <a class="navbar-item" href="favorites.html">❤️ Favoris</a>
+                <a class="navbar-item" href="portfolio.html">Portfolio</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Section -->
+    <section class="section products-section">
+        <div class="container">
+
+            <h1 class="title has-text-centered products-section__title">
+                Nos Produits
+            </h1>
+
+            <p class="subtitle has-text-centered products-section__subtitle">
+                Découvrez nos meilleurs produits électroniques.
+            </p>
+
+            <!-- Search and Filter -->
+            <div class="columns mb-5 products-filters">
+
+                <div class="column is-8">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="input"
+                        placeholder="Rechercher un produit..."
+                        onkeyup="filterProducts()">
+                </div>
+
+                <div class="column is-4">
+                    <div class="select is-fullwidth">
+                        <select id="categoryFilter"
+                            onchange="filterProducts()">
+                            <option value="all">Toutes les catégories</option>
+                            <option value="montre">Montres</option>
+                            <option value="ordinateur">Ordinateurs</option>
+                            <option value="smartphone">Smartphones</option>
+                        </select>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Product Grid -->
+            <div class="columns is-multiline products-grid"
+                id="productsContainer">
+
+                <!-- Produit 1 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="montre">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/Montre Femme (1).webp"
+                                    alt="Montre Femme">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                Montre Femme
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                90 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('Montre Femme', 90)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="Montre Femme"
+                                data-price="90"
+                                data-image="images/Montre Femme (1).webp"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Montre%20Femme"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 2 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="montre">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/Montre homme.jpg"
+                                    alt="Montre Homme">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                Montre Homme
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                110 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('Montre Homme', 110)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="Montre Homme"
+                                data-price="110"
+                                data-image="images/Montre homme.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Montre%20Homme"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 3 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="ordinateur">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/PC Gaming.jpg"
+                                    alt="PC Gaming">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                PC Gaming
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                4000 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('PC Gaming', 4000)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="PC Gaming"
+                                data-price="4000"
+                                data-image="images/PC Gaming.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Gaming"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 4 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="ordinateur">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/PC Gaming (2).jpg"
+                                    alt="PC Gaming Pro">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                PC Gaming Pro
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                3500 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('PC Gaming Pro', 3500)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="PC Gaming Pro"
+                                data-price="3500"
+                                data-image="images/PC Gaming (2).jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Gaming%20Pro"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 5 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="ordinateur">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/PC Portable.jpg"
+                                    alt="PC Portable">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                PC Portable
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                1750 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('PC Portable', 1750)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="PC Portable"
+                                data-price="1750"
+                                data-image="images/PC Portable.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Portable"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 6 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="ordinateur">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/PC Portable.png"
+                                    alt="PC Portable Pro">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                PC Portable Pro
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                1600 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('PC Portable Pro', 1600)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="PC Portable Pro"
+                                data-price="1600"
+                                data-image="images/PC Portable.png"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=PC%20Portable%20Pro"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 7 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="smartphone">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/Samsung Galaxy Z Flip6.webp"
+                                    alt="Samsung Galaxy Z Flip6">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                Samsung Galaxy Z Flip6
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                3499 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('Samsung Galaxy Z Flip6', 3499)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="Samsung Galaxy Z Flip6"
+                                data-price="3499"
+                                data-image="images/Samsung Galaxy Z Flip6.webp"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=Samsung%20Galaxy%20Z%20Flip6"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produit 8 -->
+                <div class="column is-3-desktop is-6-tablet is-12-mobile product-grid__item"
+                    data-category="smartphone">
+
+                    <div class="card product-card">
+                        <div class="card-image">
+                            <figure class="image is-4by3">
+                                <img src="images/iPhone 12.jpg"
+                                    alt="iPhone 12">
+                            </figure>
+                        </div>
+
+                        <div class="card-content has-text-centered">
+                            <h3 class="title is-5 product-card__title">
+                                iPhone 12 - 256 Go
+                            </h3>
+
+                            <p class="has-text-weight-bold mb-3 product-card__price">
+                                2750 DT
+                            </p>
+
+                            <button class="button is-primary is-fullwidth"
+                                onclick="addToCart('iPhone 12 - 256 Go', 2750)">
+                                Ajouter au panier
+                            </button>
+
+                            <button class="button is-light is-fullwidth mt-2 product-card__favorite"
+                                data-name="iPhone 12 - 256 Go"
+                                data-price="2750"
+                                data-image="images/iPhone 12.jpg"
+                                onclick="toggleFavorite(this)">
+                                🤍 Ajouter aux favoris
+                            </button>
+
+                            <a href="product-details.html?name=iPhone%2012%20-%20256%20Go"
+                                class="button is-link is-fullwidth mt-2">
+                                Voir les détails
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- No Results Message -->
+            <p id="noResults"
+                class="notification is-warning has-text-centered is-hidden products-section__empty">
+                Aucun produit trouvé.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer products-footer">
+        <div class="content has-text-centered">
+            © 2026 TechStore - Tous droits réservés.
+        </div>
+    </footer>
+
+    <script>
+
+        // Ajouter un produit au panier
+        function addToCart(name, price) {
+
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+            let product = cart.find(item => item.name === name);
+
+            if (product) {
+                product.quantity++;
+            } else {
+                cart.push({
+                    name: name,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            alert("Produit ajouté au panier !");
+        }
+
+        // Ajouter ou retirer un produit des favoris
+        function toggleFavorite(button) {
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            let name = button.dataset.name;
+
+            let existingProduct = favorites.find(
+                product => product.name === name
+            );
+
+            if (existingProduct) {
+
+                favorites = favorites.filter(
+                    product => product.name !== name
+                );
+
+                alert("Produit retiré des favoris !");
+
+            } else {
+
+                favorites.push({
+                    name: name,
+                    price: Number(button.dataset.price),
+                    image: button.dataset.image
+                });
+
+                alert("Produit ajouté aux favoris !");
+            }
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+
+            updateFavoriteButtons();
+        }
+
+        // Mettre à jour les boutons favoris
+        function updateFavoriteButtons() {
+
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            document.querySelectorAll(".product-card__favorite").forEach(button => {
+
+                let name = button.dataset.name;
+
+                let isFavorite = favorites.some(
+                    product => product.name === name
+                );
+
+                if (isFavorite) {
+                    button.innerHTML = "❤️ Ajouté aux favoris";
+                    button.classList.remove("is-light");
+                    button.classList.add("is-danger");
+                } else {
+                    button.innerHTML = "🤍 Ajouter aux favoris";
+                    button.classList.remove("is-danger");
+                    button.classList.add("is-light");
+                }
+            });
+        }
+
+        // Recherche et filtrage des produits
+        function filterProducts() {
+
+            let search = document.getElementById("searchInput")
+                .value.toLowerCase();
+
+            let category = document.getElementById("categoryFilter").value;
+
+            let products = document.querySelectorAll(".product-grid__item");
+
+            let count = 0;
+
+            products.forEach(product => {
+
+                let name = product.querySelector(".product-card__title")
+                    .textContent.toLowerCase();
+
+                let productCategory = product.dataset.category;
+
+                let matchSearch = name.includes(search);
+
+                let matchCategory =
+                    category === "all" || productCategory === category;
+
+                if (matchSearch && matchCategory) {
+                    product.classList.remove("is-hidden");
+                    count++;
+                } else {
+                    product.classList.add("is-hidden");
+                }
+
+            });
+
+            document.getElementById("noResults")
+                .classList.toggle("is-hidden", count !== 0);
+        }
+
+        // Actualiser les favoris au chargement
+        updateFavoriteButtons();
+
+    </script>
+
+</body>
+</html>
