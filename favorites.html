@@ -83,7 +83,16 @@ function displayFavorites() {
 
                     <div class="card-image">
                         <figure class="image is-4by3">
-                            <img src="${product}" alt="${product.name}">
+                           <img
+    src="${product.image}"
+    alt="${product.name}"
+    onerror="
+        if (!this.dataset.retried) {
+            this.dataset.retried = 'true';
+            this.src = this.src.replace('/images/', '/');
+        }
+    "
+>
                         </figure>
                     </div>
 
